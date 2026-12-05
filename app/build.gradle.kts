@@ -11,8 +11,8 @@ android {
         applicationId = "com.coruscant.horizon"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.6.0"
+        versionCode = 8
+        versionName = "1.2.7"
     }
 
     buildTypes {
