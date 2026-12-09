@@ -4,9 +4,29 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#06090f" android:pathData="M0,0h108v108h-108z" />
-    <path android:fillColor="#f59e0b" android:pathData="M54,44m-18,0a18,18 0,1 1,36 0a18,18 0,1 1,-36 0" />
-    <path android:fillColor="#0b1220" android:pathData="M24,36h12v36h-12zM72,38h12v34h-12zM54,18l5,34h-10z" />
-    <path android:fillColor="#070b13" android:pathData="M0,68Q54,60 108,68L108,108L0,108Z" />
-    <path android:fillColor="#38bdf8" android:pathData="M50,66h8l16,42h-40z" />
+    <!-- Deep Space -->
+    <path android:fillColor="#050811" android:pathData="M0,0h108v108h-108z" />
+    <path android:fillColor="#0e1c38" android:pathData="M54,48m-46,0a46,46 0,1 1,92 0a46,46 0,1 1,-92 0" />
+    <!-- Stars -->
+    <path android:fillColor="#f8fafc" android:pathData="M18,22a1,1 0,1 1,2 0a1,1 0,1 1,-2 0M36,16a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0M72,18a1,1 0,1 1,2 0a1,1 0,1 1,-2 0M88,28a0.9,0.9 0,1 1,1.8 0a0.9,0.9 0,1 1,-1.8 0M16,46a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0M90,52a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" />
+    <!-- Flat Earth Crust & Ice Disc -->
+    <path android:fillColor="#1e293b" android:pathData="M24,74L84,74L74,86Q54,92 34,86Z" />
+    <path android:fillColor="#f1f5f9" android:pathData="M22,74a32,9 0,1 0,64 0a32,9 0,1 0,-64 0z" />
+    <path android:fillColor="#1d4ed8" android:pathData="M25,73a29,7.5 0,1 0,58 0a29,7.5 0,1 0,-58 0z" />
+    <!-- Continents -->
+    <path android:fillColor="#2f855a" android:pathData="M42,72a10,3.2 0,1 0,20 0a10,3.2 0,1 0,-20 0zM64,73a6,2 0,1 0,12 0a6,2 0,1 0,-12 0zM32,73a7,2.4 0,1 0,14 0a7,2.4 0,1 0,-14 0z" />
+    <!-- Sun & Moon inside Dome -->
+    <path android:fillColor="#fbbf24" android:pathData="M39,58m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    <path android:fillColor="#e2e8f0" android:pathData="M69,60m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0" />
+    <!-- Glass Dome Arc -->
+    <path android:fillColor="#2238bdf8" android:strokeColor="#7dd3fc" android:strokeWidth="1.2" android:pathData="M22,73A32,28 0 0,1 86,73" />
+    <!-- Flying Car Trail -->
+    <path android:fillColor="#38bdf8" android:pathData="M14,42L38,34L39,38L14,44Z" />
+    <path android:fillColor="#f59e0b" android:pathData="M18,45L39,39L40,41.5L18,46.5Z" />
+    <!-- Flying Car Body -->
+    <path android:fillColor="#e2e8f0" android:pathData="M36,39L35,33Q35,30 40,29L56,26Q62,25 67,28L72,30Q74,31 73,34L71,36L37,40Z" />
+    <path android:fillColor="#0f172a" android:pathData="M56,28L66,29L69,32L56,33Z" />
+    <path android:fillColor="#f59e0b" android:pathData="M36.5,36.5L72.5,32.5L72.5,34L36.5,38Z" />
+    <!-- Repulsor Hover Pods -->
+    <path android:fillColor="#38bdf8" android:pathData="M41,40a3.5,1.4 0,1 0,7 0a3.5,1.4 0,1 0,-7 0zM61,37a3.5,1.4 0,1 0,7 0a3.5,1.4 0,1 0,-7 0z" />
 </vector>

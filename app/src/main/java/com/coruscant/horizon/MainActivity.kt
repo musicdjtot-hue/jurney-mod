@@ -60,6 +60,13 @@ class MainActivity : AppCompatActivity() {
                 false
             }
         }
+
+        @JavascriptInterface
+        fun exitApp() {
+            runOnUiThread {
+                finishAndRemoveTask()
+            }
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
