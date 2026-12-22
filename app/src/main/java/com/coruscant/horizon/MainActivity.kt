@@ -5,9 +5,13 @@ import android.content.ContentValues
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
+import android.os.Process
 import android.provider.MediaStore
 import android.util.Base64
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
@@ -22,10 +26,14 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewAssetLoader
+import kotlin.system.exitProcess
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    private var isExiting = false
+    private var webViewDestroyed = false
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     private inner class AndroidBridge {
         @JavascriptInterface
@@ -64,9 +72,63 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun exitApp() {
             runOnUiThread {
-                finishAndRemoveTask()
+                fullShutdownApp()
             }
         }
+    }
+
+    private fun pauseWebAudioAndView() {
+        if (webViewDestroyed) return
+        try {
+            webView.evaluateJavascript(
+                "try{window.__horizonSuspendAudio&&window.__horizonSuspendAudio();}catch(e){}",
+                null
+            )
+            webView.onPause()
+            webView.pauseTimers()
+        } catch (_: Throwable) {
+            // Ignore lifecycle cleanup errors
+        }
+    }
+
+    private fun destroyWebViewSafely() {
+        if (webViewDestroyed) return
+        webViewDestroyed = true
+        try {
+            webView.evaluateJavascript(
+                "try{window.__horizonStopAndDisposeAudio&&window.__horizonStopAndDisposeAudio();}catch(e){}",
+                null
+            )
+            webView.stopLoading()
+            webView.onPause()
+            webView.pauseTimers()
+            webView.loadUrl("about:blank")
+            (webView.parent as? ViewGroup)?.removeView(webView)
+            webView.removeAllViews()
+            webView.destroy()
+        } catch (_: Throwable) {
+            // Ignore destroy errors
+        }
+    }
+
+    private fun fullShutdownApp() {
+        if (isExiting) return
+        isExiting = true
+        try {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            destroyWebViewSafely()
+            finishAndRemoveTask()
+        } catch (_: Throwable) {
+            try {
+                finish()
+            } catch (_: Throwable) {
+                // Ignore
+            }
+        }
+        mainHandler.postDelayed({
+            Process.killProcess(Process.myPid())
+            exitProcess(0)
+        }, 120L)
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -115,18 +177,61 @@ class MainActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (webView.canGoBack()) {
+                if (!webViewDestroyed && webView.canGoBack()) {
                     webView.goBack()
                 } else {
-                    finish()
+                    fullShutdownApp()
                 }
             }
         })
     }
 
+    override fun onPause() {
+        if (!isExiting) {
+            pauseWebAudioAndView()
+        }
+        super.onPause()
+    }
+
+    override fun onStop() {
+        if (!isExiting) {
+            pauseWebAudioAndView()
+        }
+        super.onStop()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!isExiting && !webViewDestroyed) {
+            try {
+                webView.resumeTimers()
+                webView.onResume()
+                webView.evaluateJavascript(
+                    "try{window.__horizonResumeAudio&&window.__horizonResumeAudio();}catch(e){}",
+                    null
+                )
+            } catch (_: Throwable) {
+                // Ignore
+            }
+            hideSystemBars()
+        }
+    }
+
+    override fun onDestroy() {
+        val closingTask = isFinishing || isExiting
+        destroyWebViewSafely()
+        super.onDestroy()
+        if (closingTask && !isChangingConfigurations) {
+            mainHandler.postDelayed({
+                Process.killProcess(Process.myPid())
+                exitProcess(0)
+            }, 80L)
+        }
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) hideSystemBars()
+        if (hasFocus && !isExiting) hideSystemBars()
     }
 
     private fun hideSystemBars() {
